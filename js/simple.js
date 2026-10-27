@@ -318,8 +318,25 @@
     /* -- music -- */
     /* Browsers refuse to start audio without a user gesture. Pressing the
        seal IS that gesture, so nothing is even requested until then. */
+    /* ?music=N picks a track by its index here; anything missing, not a
+       whole number or out of range falls back to track 0. Append only, so
+       links already sent out keep playing the same song. */
+    var TRACKS = [
+      'assets/audio/path-of-the-wind-totoro.mp3',
+      'assets/audio/Enya-OrinocoFlow.mp3',
+      'assets/audio/Purity-Beautiful Piano.mp3'
+    ];
+    var trackIndex = 0;
+    try {
+      var askedTrack = new URLSearchParams(window.location.search).get('music');
+      if (askedTrack !== null && /^\d+$/.test(askedTrack.trim())) {
+        var n = parseInt(askedTrack, 10);
+        if (n < TRACKS.length) { trackIndex = n; }
+      }
+    } catch (e) { /* no URLSearchParams — keep the default */ }
+
     var music = new Audio();
-    music.src = 'assets/audio/path-of-the-wind-totoro.mp3';
+    music.src = encodeURI(TRACKS[trackIndex]);
     music.loop = true;
     music.preload = 'none';
     music.volume = 0;
@@ -428,6 +445,42 @@
         cover.classList.remove('is-nudging');
       }, { passive: true, once: true });
     });
+
+    /* -- the "Open" tag -- */
+    /* Shown for two seconds, gone for two, typed out letter by letter each
+       time it comes back. It first appears when the card has settled
+       (--cover-settled in the stylesheet) and stops for good once opened. */
+    var hint = cover.querySelector('.cover__hint');
+
+    if (hint) {
+      var word = hint.textContent;
+      hint.textContent = '';
+
+      var cycle = function () {
+        if (opened) { return; }
+        var typed = calm ? word.length : 0;
+        hint.textContent = word.slice(0, typed);
+        hint.classList.add('is-shown', 'is-typing');
+
+        var type = function () {
+          if (opened) { return; }
+          if (typed < word.length) {
+            hint.textContent = word.slice(0, ++typed);
+            window.setTimeout(type, 110);
+          } else {
+            hint.classList.remove('is-typing');
+          }
+        };
+        window.setTimeout(type, 200);   // let the empty tag appear first
+
+        window.setTimeout(function () {
+          hint.classList.remove('is-shown', 'is-typing');
+          window.setTimeout(cycle, 2000);
+        }, 2000);
+      };
+
+      window.setTimeout(cycle, calm ? 0 : 3900);
+    }
 
     /* -- the toggle -- */
 

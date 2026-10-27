@@ -1234,6 +1234,70 @@ img{ display:block; max-width:100%; }
   border-radius:4px;
 }
 
+/* The press alone was too quiet a hint, so the seal also says it in
+   words: a small tag beside the wax, its caret pointing in. It lives in
+   the button rather than the image so the idle press does not squash it,
+   and it is aria-hidden because the button's label already says this. */
+.cover__hint{
+  position:absolute;
+  left:71%; top:46%;          /* just off the seal's right edge, level with it */
+  transform:translateY(-50%);
+  padding:.5em .75em .5em .9em;
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:max(11px, 2.4cqw);
+  letter-spacing:.24em;
+  text-indent:.24em;
+  text-transform:uppercase;
+  line-height:1;
+  white-space:nowrap;
+  color:var(--cover-ink);
+  background:rgba(255,250,240,.92);
+  border:1px solid var(--cover-line);
+  border-radius:999px;
+  box-shadow:0 3px 10px rgba(90,62,20,.14);
+  pointer-events:none;
+  /* Hidden until the script shows it; it toggles is-shown on a cycle. */
+  opacity:0;
+  transition:opacity .3s ease;
+}
+.cover__hint.is-shown{ opacity:1; }
+/* A text cursor while the word is being typed out. */
+.cover__hint.is-typing::after{
+  content:"";
+  display:inline-block;
+  width:1px; height:1em;
+  margin-left:.1em;
+  vertical-align:-.1em;
+  background:currentColor;
+}
+/* The caret: a small rotated square half-tucked under the tag's left edge. */
+.cover__hint::before{
+  content:"";
+  position:absolute;
+  left:-.32em; top:50%;
+  width:.6em; height:.6em;
+  margin-top:-.3em;
+  background:inherit;
+  border-left:1px solid var(--cover-line);
+  border-bottom:1px solid var(--cover-line);
+  transform:rotate(45deg);
+}
+
+@media (prefers-reduced-motion: no-preference){
+  /* While shown it drifts toward the seal and back — the motion itself
+     points at what to press. */
+  .cover__hint{ animation:hint-float 1.8s ease-in-out infinite; }
+  @keyframes hint-float{
+    0%,100%{ transform:translate(0,-50%); }
+    50%    { transform:translate(-1.6cqw,-50%); }
+  }
+}
+
+.cover__crest:hover .cover__hint{ animation-play-state:paused; }
+/* Pressed: the tag has done its job and must not ride out with the seal. */
+.cover.is-opening .cover__hint{ opacity:0; animation:none; transform:translateY(-50%); }
+
 /* ---------- arriving --------------------------------------- */
 /* The cover assembles itself rather than appearing finished. Each piece
    waits for the one above it, in reading order, so a guest's eye is led
