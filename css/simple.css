@@ -400,7 +400,7 @@ img{ display:block; max-width:100%; }
 .n5__photo{
   margin:0;
   overflow:hidden;
-  aspect-ratio:2/5;          /* tall portrait crops, as in the design */
+  aspect-ratio:2/6;          /* tall portrait crops, as in the design */
   background:var(--slot-bg);
 }
 .n5__photo > img{
@@ -471,7 +471,7 @@ img{ display:block; max-width:100%; }
   margin:min(5cqw,38px) 0 0;
   font-family:var(--serif);
   font-weight:600;
-  font-size:min(6.4cqw,44px);
+  font-size:min(5.4cqw,44px);
   letter-spacing:.14em;
   line-height:1.2;
 }
@@ -967,7 +967,7 @@ img{ display:block; max-width:100%; }
 .cover__silk{
   position:absolute;
   inset:0;
-  background:var(--paper) url('../assets/img/cover-bg.png') center / cover no-repeat;
+  background:var(--paper) url('../assets/img/cover-bg.webp') center / cover no-repeat;
 
   /* Two mask layers composited to "opaque everywhere, with a hole".
      A single radial gradient cannot do this: outside its own box a
@@ -1116,7 +1116,7 @@ img{ display:block; max-width:100%; }
   position:relative;          /* the glow below is pinned inside this box */
   display:block;
   width:55cqw;
-  margin:9cqw auto 0;
+  margin:auto auto 0;
   padding:0;
   border:0;
   background:none;
@@ -1127,7 +1127,7 @@ img{ display:block; max-width:100%; }
 
 .cover__crest > img{
   width:100%;
-  height:auto;
+  height:50%;
   filter:drop-shadow(0 6px 14px rgba(90,62,20,.22));
 }
 
