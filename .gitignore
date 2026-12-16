@@ -3,3 +3,6 @@
 
 # Full-resolution camera originals — kept locally, never committed (185 MB)
 assets/img/full/
+assets/img backup/
+assets/img/temp/
+assets/img/no-commit/
